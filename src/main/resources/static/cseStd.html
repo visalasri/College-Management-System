@@ -72,35 +72,46 @@
     <a href="remCSEStd.html" class="btn btn-primary">Click here to remove students</a>
     
     <script>
-    const apiUrl = "http://localhost:8080/cse/students";
+  async function loadStudents() {
+    const tbody = document.getElementById("studentBody");
+    tbody.replaceChildren();
 
-    async function loadStudents() {
-        try {
-            const response = await fetch(apiUrl);
-            if (!response.ok) throw new Error("Failed to load students");
-            const students = await response.json();
+    try {
+      const response = await fetch("/cse/students");
+      if (!response.ok) {
+        throw new Error("Request failed with status " + response.status);
+      }
 
-            const tbody = document.getElementById("studentBody");
-            tbody.innerHTML = "";
-
-            students.forEach(std => {
-                const row = `
-                    <tr>
-                        <td>${std.rno}</td>
-                        <td>${std.name}</td>
-                        <td>${std.branch}</td>
-                        <td>${std.cgpa}</td>
-                    </tr>
-                `;
-                tbody.innerHTML += row;
-            });
-        } catch (error) {
-            console.error("Error loading students:", error);
-        }
+      const students = await response.json();
+      students.forEach(student => {
+        const row = document.createElement("tr");
+        const rnoCell = document.createElement("td");
+        rnoCell.textContent = student.rno ?? "";
+        row.appendChild(rnoCell);
+        const nameCell = document.createElement("td");
+        nameCell.textContent = student.name ?? "";
+        row.appendChild(nameCell);
+        const branchCell = document.createElement("td");
+        branchCell.textContent = student.branch ?? "";
+        row.appendChild(branchCell);
+        const cgpaCell = document.createElement("td");
+        cgpaCell.textContent = student.cgpa ?? "";
+        row.appendChild(cgpaCell);
+        tbody.appendChild(row);
+      });
+    } catch (error) {
+      console.error("Error loading students:", error);
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = 4;
+      cell.textContent = "Unable to load students. Please try again later.";
+      row.appendChild(cell);
+      tbody.appendChild(row);
     }
+  }
 
-    document.addEventListener("DOMContentLoaded", loadStudents);
-    </script>
+  document.addEventListener("DOMContentLoaded", loadStudents);
+</script>
 
 </body>
 </html>
