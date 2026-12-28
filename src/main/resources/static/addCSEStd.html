@@ -57,17 +57,12 @@
             </div>
             
             <div class="mb-3">
-                <label for="brn" class="form-label">Branch:</label>
-                <input type="text" id="brn" name="brn" class="form-control" placeholder="Enter branch (CSE/ECE/IT)" required>
-            </div>
-            
-            <div class="mb-3">
                 <label for="cgpa" class="form-label">CGPA:</label>
-                <input type="number" id="cgpa" name="cgpa" class="form-control" placeholder="Enter CGPA" required min="0" max="10" step="0.01">
+                <input type="number" id="cgpa" name="cgpa" class="form-control" placeholder="Enter CGPA" required min="0" max="10" step="1">
             </div>
             
             <button class="btn btn-primary" type="submit">Add Student</button>
-            <a href="Main.html" class="btn btn-secondary">Cancel</a>
+            <a href="cseStd.html" class="btn btn-secondary">Cancel</a>
         </form>
     </div>
 
@@ -78,7 +73,7 @@
   const student = {
     rno: parseInt(document.getElementById("rno").value),
     name: document.getElementById("name").value,
-    branch: document.getElementById("brn").value,
+    branch: "CSE",
     cgpa: parseInt(document.getElementById("cgpa").value)
   };
 
@@ -90,7 +85,7 @@
     });
     if (res.ok) {
       alert("✅ Student added successfully!");
-      window.location.href = "Main.html";
+      window.location.href = "cseStd.html";
     } else {
       const msg = await res.text(); // capture backend error
       alert("❌ Failed to add student.\n" + msg);
