@@ -10,21 +10,20 @@ A Spring Boot project for managing student and faculty records in the CSE, ECE, 
 - PostgreSQL
 - HTML, CSS, and JavaScript
 
-## Requirements
-
-- Java 17
-- PostgreSQL
-
 ## Setup
 
-1. Create a PostgreSQL database named `departments`.
-2. Set the `DB_PASSWORD` environment variable to your PostgreSQL password.
-3. Open a terminal in the project folder and run:
+1. Install Java 17 and PostgreSQL.
+2. Create a PostgreSQL database named `departments`.
+3. In PowerShell, set your database password:
 
    ```powershell
-   .\\mvnw.cmd spring-boot:run
+   $env:DB_PASSWORD="your_password"
    ```
 
-4. Open [http://localhost:8080](http://localhost:8080) in your browser.
+4. Run the application from the project folder:
 
-The database connection settings are in `src/main/resources/application.properties`.
+   ```powershell
+   .\mvnw.cmd spring-boot:run
+   ```
+
+5. Open http://localhost:8080 in your browser.
