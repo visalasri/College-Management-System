@@ -1,116 +1,67 @@
 # College Management System
 
-A small Spring Boot application for managing student and faculty records across three departments: CSE, ECE and IT. The project includes a simple HTML interface and a PostgreSQL-backed Java backend.
+This is a Spring Boot project for keeping student and faculty records for the CSE, ECE and IT departments. It has HTML pages for choosing a department and working with records, along with REST endpoints backed by PostgreSQL.
 
-I built this project to practise connecting a web interface to a Java backend and storing department records in a database.
-
-## Current features
-
-- A home page where the user can choose a department.
-- Student record creation and listing for CSE, ECE and IT.
-- Faculty record creation, listing and lookup by ID for each department.
-- PostgreSQL database access through Spring Data JPA.
-- Separate request and response classes for student API operations.
-
-## Technologies
+## Built with
 
 - Java 17
-- Spring Boot 3.5.4
-- Spring Web
+- Spring Boot
 - Spring Data JPA
 - PostgreSQL
-- Maven
 - HTML, CSS and Bootstrap
+- Maven
 
-## Project structure
+## Run the project
 
-```text
-src/
-  main/
-    java/com/collegemgmt/College/Management/System/
-      config/       Application entry point
-      controller/   HTTP endpoints
-      dto/          Student request and response classes
-      model/        JPA entity classes
-      repository/   Spring Data repositories
-    resources/
-      application.properties
-      static/       HTML pages and images
-  test/             Spring Boot test source
-pom.xml
-mvnw
-mvnw.cmd
-```
+You need JDK 17 and PostgreSQL.
 
-## Requirements
+1. Create a PostgreSQL database named `departments`.
+2. Set the database password in your terminal before starting the app.
 
-- JDK 17
-- PostgreSQL
-- A database named `departments` (or update the datasource URL to use another database)
-- Maven is optional because the repository includes the Maven wrapper
+   PowerShell:
 
-## Running locally
+   ```powershell
+   $env:DB_PASSWORD="your_postgres_password"
+   ```
 
-1. Clone the repository.
-2. Create a PostgreSQL database named `departments`.
-3. Open `src/main/resources/application.properties` and set the datasource URL, username and password to match your local PostgreSQL setup. Do not commit your real database password.
-4. From the project root, run:
+   If your PostgreSQL username or database URL is different, set `DB_USERNAME` or `DB_URL` too.
 
-   Windows:
+3. From the project folder, run:
 
    ```powershell
    .\mvnw.cmd spring-boot:run
    ```
 
-   macOS/Linux:
+4. Open [http://localhost:8080](http://localhost:8080).
 
-   ```bash
-   ./mvnw spring-boot:run
-   ```
+The Maven Wrapper uses the Maven version listed in `.mvn/wrapper/maven-wrapper.properties`, so Maven does not need to be installed separately.
 
-5. Open [http://localhost:8080](http://localhost:8080).
+## Main pages
 
-## API routes currently present
+The home page links to the department pages. The HTML files are in `src/main/resources/static`.
 
-### Students
+## API routes
 
-| Method | Route | Purpose |
-| --- | --- | --- |
-| POST | `/students` | Add a student. The JSON body includes `rno`, `name`, `branch` and optionally `cgpa`. |
-| GET | `/students?branch=CSE` | List students for the selected branch. Use `ECE` or `IT` as well. |
+Student records can be accessed through the shared `/students` endpoint by passing a department in the `branch` query parameter. There are also department-specific student endpoints:
 
-Example request:
+- `/cse/students`
+- `/ece/students`
+- `/it/students`
 
-```json
-{
-  "rno": 101,
-  "name": "Sample Student",
-  "branch": "CSE",
-  "cgpa": 8.2
-}
-```
+The department-specific student endpoints support adding, listing, viewing by roll number, updating and deleting records.
 
-### Faculty
-
-The following routes support listing faculty, looking up one record by ID and adding a faculty record:
+Faculty endpoints are available for each department:
 
 - `/cse/faculty`
 - `/ece/faculty`
 - `/it/faculty`
 
-Use GET on the route to list records, GET on `/{id}` to look up one record, and POST to add a record.
+Each faculty endpoint supports listing records, viewing one record by ID and adding a record.
 
-## Current limitations
+## Things to improve
 
-This is a learning project and is not ready to be used as a production college system.
-
-- Authentication and role-based access are not implemented.
-- Input validation is limited and needs improvement.
-- CORS is currently open on the REST controllers.
-- Database settings need to be moved to environment-based configuration before deployment.
-- Student CGPA is represented differently in the CSE and other department entity classes; this should be made consistent.
-- Automated tests need to be added for the API behaviour.
-
-## Next improvements
-
-I plan to improve validation, make the data model more consistent, add tests and move sensitive configuration out of the source code.
+- Add input validation for student and faculty data.
+- Restrict the current open CORS settings.
+- Add tests for the API endpoints.
+- Use one consistent type for CGPA across all student entities.
+- Review the database schema and update behaviour before using real data.
