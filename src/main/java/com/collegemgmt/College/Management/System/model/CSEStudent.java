@@ -15,7 +15,7 @@ public class CSEStudent {
 
     private String branch;
 
-    private Integer cgpa;
+    private Double cgpa;
 
     // getters/setters
     public Integer getRno() {
@@ -39,10 +39,10 @@ public class CSEStudent {
         this.branch = branch;
     }
 
-    public Integer getCgpa() {
+    public Double getCgpa() {
         return cgpa;
     }
-    public void setCgpa(Integer cgpa) {
+    public void setCgpa(Double cgpa) {
         this.cgpa = cgpa;
     }
 }
