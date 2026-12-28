@@ -47,17 +47,12 @@
     <br>
     <form id="removeStudentForm">
       <div class="mb-3">
-        <label for="brn" class="form-label">Branch:</label>
-        <input type="text" id="brn" name="brn" class="form-control" placeholder="Enter branch (CSE/ECE/IT)" required>
-      </div>
-
-      <div class="mb-3">
         <label for="rno" class="form-label">Roll Number:</label>
         <input type="number" id="rno" name="rno" class="form-control" placeholder="Enter Roll No" required min="1">
       </div>
 
       <button class="btn btn-danger" type="submit">Remove Student</button>
-      <a href="Main.html" class="btn btn-secondary">Cancel</a>
+      <a href="itStd.html" class="btn btn-secondary">Cancel</a>
     </form>
   </div>
 
@@ -65,10 +60,9 @@
     document.getElementById("removeStudentForm").addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const branch = document.getElementById("brn").value.trim().toLowerCase();
       const rno = document.getElementById("rno").value;
 
-      if (!confirm(`Are you sure you want to remove student ${rno} from ${branch.toUpperCase()}?`)) {
+      if (!confirm(`Are you sure you want to remove student ${rno} from IT?`)) {
         return;
       }
 
@@ -80,7 +74,7 @@
 
         if (res.ok) {
           alert("✅ Student removed successfully!");
-          window.location.href = "Main.html"; // back to dashboard/students list
+          window.location.href = "itStd.html"; // back to dashboard/students list
         } else {
           alert("❌ Failed to remove student. Please check the Roll No or Branch.");
         }
